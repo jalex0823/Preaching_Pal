@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #07121E;
+  --foreground: #F6F1E8;
+  --navy: #0B1F3A;
+  --gold: #D4A73B;
+  --safe-top: env(safe-area-inset-top, 44px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  height: -webkit-fill-available;
+  background: #07121E;
+}
+
+body {
+  height: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#__next, main { height: 100%; }
+
+/* Hide scrollbars everywhere */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; }
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .font-playfair { font-family: var(--font-playfair), Georgia, serif; }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #C9971A 0%, #F0C96A 45%, #D4A73B 100%);
+  }
+  .navy-gradient {
+    background: linear-gradient(180deg, #0D2444 0%, #0B1F3A 60%, #07121E 100%);
+  }
+  .gold-text {
+    background: linear-gradient(135deg, #D4A73B, #F0C96A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  /* Ivory card — light surface for report sections */
+  .card-ivory {
+    background: #F6F1E8;
+    border: 1px solid rgba(212,167,59,0.18);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    color: #0B1F3A;
+  }
+  /* Dark card — navy surface with gold border */
+  .card-navy {
+    background: rgba(11,31,58,0.9);
+    border: 1px solid rgba(212,167,59,0.25);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  /* Gold button */
+  .btn-gold {
+    background: linear-gradient(135deg, #F4C85A 0%, #D4A73B 50%, #C89224 100%);
+    color: #0B1F3A;
+    font-weight: 700;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(212,167,59,0.35);
+  }
+  .btn-gold:active { opacity: 0.85; transform: scale(0.98); }
+  .scrollable {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+  .safe-top {
+    padding-top: max(env(safe-area-inset-top, 44px), 44px);
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom, 20px), 20px);
+  }
+  .ios-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
